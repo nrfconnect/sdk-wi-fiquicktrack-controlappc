@@ -338,6 +338,7 @@ static int set_sta_inject_start_handler(struct packet_wrapper *req, struct packe
 static int set_sta_inject_frame_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int set_sta_inject_stop_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int switch_sta_link_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
+#ifdef CONFIG_P2P
 /* P2P */
 static int start_up_p2p_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int p2p_find_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
@@ -350,6 +351,7 @@ static int get_p2p_intent_value_handler(struct packet_wrapper *req, struct packe
 static int p2p_invite_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int set_p2p_serv_disc_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int set_p2p_ext_listen_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
+#endif /* End Of CONFIG_P2P */
 /* Sniffer */
 static int sniffer_start_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int sniffer_stop_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
