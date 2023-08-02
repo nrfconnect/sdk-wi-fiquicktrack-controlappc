@@ -508,6 +508,8 @@ wps_setting* get_vendor_wps_settings(enum wps_device_role role)
             return NULL;
         }
     }
+
+    return NULL;
 }
 
 void get_mld_link_mac(char *mac_addr, size_t size, char *band) {
