@@ -307,6 +307,8 @@ static int stop_dhcp_handler(struct packet_wrapper *req, struct packet_wrapper *
 static int get_wsc_pin_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int get_wsc_cred_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int send_arp_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
+
+#ifdef CONFIG_AP
 /* AP */
 static int stop_ap_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int configure_ap_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
@@ -321,6 +323,8 @@ static int start_wps_ap_handler(struct packet_wrapper *req, struct packet_wrappe
 static int configure_ap_wsc_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int rekey_ap_gtk_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int set_ap_mcs_rates_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
+#endif /* End Of CONFIG_AP */
+
 /* STA */
 static int stop_sta_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int configure_sta_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
