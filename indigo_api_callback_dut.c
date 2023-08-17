@@ -1497,8 +1497,10 @@ static int get_mac_addr_handler(struct packet_wrapper *req, struct packet_wrappe
         message = TLV_VALUE_OK;
         goto done;
     } else {
+#ifdef CONFIG_AP
         wlan = get_wireless_interface_info(bss_info.band, bss_info.identifier);
         w = wpa_ctrl_open(get_hapd_ctrl_path_by_id(wlan));
+#endif /* End Of CONFIG_AP */
     }
 
     if (!w) {
