@@ -245,7 +245,7 @@ struct tlv_to_config_name* find_tlv_config(int tlv_id) {
 }
 
 struct tlv_to_config_name* find_tlv_11be_config(int tlv_id) {
-    int i;
+    unsigned int i;
     for (i = 0; i < sizeof(wifi7_maps)/sizeof(struct tlv_to_config_name); i++) {
         if (tlv_id == wifi7_maps[i].tlv_id) {
             return &wifi7_maps[i];
@@ -323,8 +323,12 @@ static int trigger_ap_channel_switch(struct packet_wrapper *req, struct packet_w
 static int start_wps_ap_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int configure_ap_wsc_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 #endif /* End Of CONFIG_WPS */
+#ifdef _DUT_
 static int rekey_ap_gtk_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
+#endif /* End Of _DUT_ */
+#ifdef _TEST_PLATFORM_
 static int set_ap_mcs_rates_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
+#endif /* End Of _TEST_PLATFORM_ */
 #endif /* End Of CONFIG_AP */
 
 /* STA */
@@ -353,11 +357,11 @@ static int enable_wsc_sta_handler(struct packet_wrapper *req, struct packet_wrap
 static int get_wsc_pin_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int get_wsc_cred_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 #endif /* End Of CONFIG_WPS */
-
+#ifdef _TEST_PLATFORM_
 static int set_sta_inject_start_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int set_sta_inject_frame_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int set_sta_inject_stop_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
-static int switch_sta_link_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
+#endif /* End Of _TEST_PLATFORM_ */
 #ifdef CONFIG_P2P
 /* P2P */
 static int start_up_p2p_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
@@ -372,12 +376,16 @@ static int p2p_invite_handler(struct packet_wrapper *req, struct packet_wrapper 
 static int set_p2p_serv_disc_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int set_p2p_ext_listen_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 #endif /* End Of CONFIG_P2P */
+#ifdef _TEST_SNIFFER_
 /* Sniffer */
 static int sniffer_start_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int sniffer_stop_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int sniffer_filter_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int sniffer_upload_file_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
+#endif /* End Of _TEST_SNIFFER_ */
+#ifndef __ZEPHYR__
 /* TG (Traffic Generator) */
 static int start_tg_server_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
 static int stop_tg_server_handler(struct packet_wrapper *req, struct packet_wrapper *resp);
+#endif /* End Of __ZEPHYR__ */
 #endif // __INDIGO_API_CALLBACK

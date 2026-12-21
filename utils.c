@@ -639,7 +639,8 @@ int send_udp_data(char *target_ip, int target_port, int packet_count, int packet
 
 int send_icmp_data(char *target_ip, int packet_count, int packet_size, double rate)
 {
-    int n, sock, i;
+    int n, sock;
+    size_t i;
     char buf[MAX_PACKET_SIZE], server_reply[MAX_PACKET_SIZE], ifname[32];
     struct sockaddr_in addr;
     struct in_addr insaddr;
@@ -903,6 +904,7 @@ int add_interface_to_bridge(char *br, char *ifname) {
     return 0;
 }
 
+#ifdef SUPPORT_THROUGHPUT_TEST
 static int delete_interface_from_bridge(char *br, char *ifname) {
     char cmd[S_BUFFER_LEN];
 
@@ -925,6 +927,7 @@ static int delete_all_wireless_interface_from_bridge(char *br) {
 
     return 0;
 }
+#endif
 
 int reset_bridge(char *br) {
 #ifdef SUPPORT_THROUGHPUT_TEST
@@ -1067,7 +1070,7 @@ struct interface_info* assign_wireless_interface_info(struct bss_identifier_info
             (interfaces[i].identifier != UNUSED_IDENTIFIER) && bss->mld_link &&
             (interfaces[i].link_id == UNUSED_IDENTIFIER)) {
             snprintf(interfaces[i].link_conf_file, sizeof(interfaces[i].link_conf_file),
-                     "%s/hostapd_%s_link.conf", HAPD_CONF_FILE_DEFAULT_PATH, interfaces[i].ifname);
+                     "%s/hostapd_%s_link.conf", HAPD_CONF_FILE_DEFAULT_PATH, ifname);
             interfaces[i].link_id = bss->identifier;
             interfaces[i].link_band = bss->band;
             return &interfaces[i];
@@ -1429,6 +1432,8 @@ int is_band_enabled(int band) {
 char* get_all_hapd_conf_files(int *swap_hapd) {
     int i, valid_id_cnt = 0;
     static char conf_files[128];
+
+    (void) swap_hapd;
 
     memset(conf_files, 0, sizeof(conf_files));
     for (i = 0; i < interface_count; i++) {

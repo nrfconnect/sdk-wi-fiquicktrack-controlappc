@@ -575,7 +575,6 @@ int switch_mld_active_link()
     FILE * fp;
     char *if_name = get_wireless_interface();
     char phy_name[16], buffer[S_BUFFER_LEN];
-    char *ptr;
 
     phy_name[0] = 0;
     fp = popen("iw dev", "r");

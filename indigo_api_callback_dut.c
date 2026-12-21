@@ -2053,7 +2053,6 @@ static int generate_wpas_config(char *buffer, int buffer_size, struct packet_wra
     int eap_sha256_only = 0;
     int sae_only = 0;
     struct tlv_to_config_name* cfg = NULL;
-    int len = 0, conf_methods = 0, count = 0;
     int akm24_configured = 0;
 
     (void) buffer_size;
@@ -4028,6 +4027,7 @@ done:
 }
 #endif /* End OF CONFIG_P2P */
 
+#ifdef CONFIG_AP
 static int rekey_ap_gtk_handler(struct packet_wrapper *req, struct packet_wrapper *resp) {
     int status = TLV_VALUE_STATUS_NOT_OK;
     size_t resp_len;
@@ -4068,6 +4068,7 @@ done:
     }
     return 0;
 }
+#endif /* End Of CONFIG_AP */
 
 static int start_tg_server_handler(struct packet_wrapper *req, struct packet_wrapper *resp) {
     struct tlv_hdr *tlv;
