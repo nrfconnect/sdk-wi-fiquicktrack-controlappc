@@ -61,6 +61,8 @@ static void usage() {
 static void print_welcome() {
 #ifdef _DUT_
     printf("Welcome to use QuickTrack Control App DUT version");
+#elif defined(_TEST_SNIFFER_)
+    printf("Welcome to use QuickTrack Control App Sniffer version");
 #else
     printf("Welcome to use Quicktrack Control App Platform version");
 #endif
@@ -126,7 +128,7 @@ static int parse_parameters(int argc, char *argv[]) {
     if (ifs_configured == 0) {
 #ifdef DEFAULT_APP_INTERFACES_PARAMS
 #ifdef _OPENWRT_
-        if (detect_third_radio())
+        if (detect_number_radio() != 2)
             snprintf(buf, sizeof(buf), "%s", DEFAULT_APP_6E_INTERFACES_PARAMS);
         else
 #endif
@@ -149,6 +151,13 @@ static int parse_parameters(int argc, char *argv[]) {
 
 static void handle_term(int sig, void *eloop_ctx, void *signal_ctx) {
     indigo_logger(LOG_LEVEL_INFO, "Signal %d received - terminating\n", sig);
+    (void) eloop_ctx;
+    (void) signal_ctx;
+    qt_eloop_terminate();
+}
+
+static void handle_sighup(int sig, void *eloop_ctx, void *signal_ctx) {
+    indigo_logger(LOG_LEVEL_INFO, "Signal %d received - hangup\n", sig);
     (void) eloop_ctx;
     (void) signal_ctx;
     qt_eloop_terminate();
@@ -209,6 +218,7 @@ int main(int argc, char* argv[]) {
     /* Register SIGTERM */
     qt_eloop_register_signal(SIGINT, handle_term, NULL);
     qt_eloop_register_signal(SIGTERM, handle_term, NULL);
+    qt_eloop_register_signal(SIGHUP, handle_sighup, NULL);
 
     /* Bind the service port and register to eloop */
     service_socket = control_socket_init(get_service_port());
@@ -225,6 +235,8 @@ int main(int argc, char* argv[]) {
         indigo_logger(LOG_LEVEL_INFO, "Close service port: %d", get_service_port());
         close(service_socket);
     }
+
+    vendor_deinit();
 
     return 0;
 }
